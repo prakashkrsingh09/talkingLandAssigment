@@ -1,4 +1,4 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+<img width="374" height="816" alt="Screenshot 2025-12-19 at 1 48 57 PM" src="https://github.com/user-attachments/assets/967967cd-f2be-4cbf-bfe6-f154826c61bb" />This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 
@@ -21,6 +21,7 @@ yarn start
 ## Step 2: Build and run your app
 
 With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+<img width="381" height="800" alt="Screenshot 2025-12-19 at 1 48 47 PM" src="https://github.com/user-attachments/assets/110954c1-8e66-4818-8797-540a4af9490b" />
 
 ### Android
 
@@ -36,7 +37,12 @@ yarn android
 
 For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+The first time you create a new project, run the Ruby bundler to install CocoaPods itself:![Uploading Screenshot 2025-12<img width="376" height="838" alt="Screenshot 2025-12-19 at 1 48 32 PM" src="https://github.com/user-attachments/assets/6a07be56-8eeb-42b7-85e2-49c6d4a05303" />
+<img width="374" height="816" alt="Screenshot 2025-12-19 at 1 48 57 PM" src="https://github.com/user-attachments/assets/b3071e9b-ec74-4764-bca9-e59f59a12369" />
+<img width="376" height="838" alt="Screenshot 2025-12-19 at 1 48 32 PM" src="https://github.com/user-attachments/assets/f5237c79-a697-4b2b-adf2-01497a0177ed" />
+<img width="381" height="800" alt="Screenshot 2025-12-19 at 1 48 47 PM" src="https://github.com/user-attachments/assets/14ba8fb7-3226-464a-9897-8682661c36b3" />
+-19 at 1.48.57 PM.png…]()
+
 
 ```sh
 bundle install
