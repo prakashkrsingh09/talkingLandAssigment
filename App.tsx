@@ -11,6 +11,8 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import {MainNavigation} from './src/navigations/MainNavigation';
+import LandingScreen from './src/screens/LandingScreen';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -18,23 +20,25 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <MainNavigation/>
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+// function AppContent() {
+//   // const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+//   return (
+//     <View style={styles.container}>
+//       {/* <NewAppScreen
+//         templateFileName="MainNavigation.tsx"
+//         safeAreaInsets={safeAreaInsets}
+//       /> */}
+//       <MainNavigation/>
+//       {/* <LandingScreen /> */}
+//     </View>
+//   );
+// }
 
 const styles = StyleSheet.create({
   container: {
