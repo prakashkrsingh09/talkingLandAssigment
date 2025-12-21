@@ -15,57 +15,53 @@ const ApplyEmailFilterModel = (props: ApplyEmailFilterModelProps) => {
       transparent={true}
       visible={props.isFilterModalVisible}
     >
-      <View
-        style={styles.modalContainer}
-      >
-        <TouchableOpacity
-          onPress={() => props.onclose()}
-          style={styles.closeButton}
-        >
-          <MaterialIcons name="close" size={30} color="#000" />
-        </TouchableOpacity>
-
-        <Text>Filter Options</Text>
+      <View style={styles.modalContainer}>
+        <View style={styles.headerContainerStyle}>
+          <Text style={styles.headerTextStyle}>Filter Options</Text>
+          <TouchableOpacity
+            onPress={() => props.onclose()}
+            style={styles.closeButton}
+          >
+            <MaterialIcons name="close" size={30} color="#000" />
+          </TouchableOpacity>
+        </View>
 
         <TouchableOpacity
           style={styles.filterOption}
           onPress={() => {
             props.onSelectFilter('unread');
-            props.onclose()
+            props.onclose();
           }}
         >
-          <Text>Filter by Unread</Text>
+          <Text style={styles.buttonTextStyle}>Filter by Unread</Text>
         </TouchableOpacity>
         <TouchableOpacity
-                  style={styles.filterOption}
-
+          style={styles.filterOption}
           onPress={() => {
             props.onSelectFilter('read');
-            props.onclose()
+            props.onclose();
           }}
         >
-          <Text>Filter by read</Text>
+          <Text style={styles.buttonTextStyle}>Filter by read</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.filterOption}
-
           onPress={() => {
             props.onSelectFilter('starred');
-            props.onclose()
+            props.onclose();
           }}
         >
-          <Text>Filter by stared</Text>
+          <Text style={styles.buttonTextStyle}>Filter by stared</Text>
         </TouchableOpacity>
 
-                <TouchableOpacity
+        <TouchableOpacity
           style={styles.filterOption}
-
           onPress={() => {
             props.onSelectFilter('');
-            props.onclose()
+            props.onclose();
           }}
         >
-          <Text>clear filter</Text>
+          <Text style={styles.buttonTextStyle}>Clear filter</Text>
         </TouchableOpacity>
 
         {/* Implement filter options here */}
@@ -77,6 +73,14 @@ const ApplyEmailFilterModel = (props: ApplyEmailFilterModelProps) => {
 export default ApplyEmailFilterModel;
 
 const styles = StyleSheet.create({
+  headerContainerStyle: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  headerTextStyle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
   modalContainer: {
     width: '80%',
     height: '70%',
@@ -91,7 +95,15 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   filterOption: {
-    marginTop: "5%",
+    marginTop: '5%',
+    paddingVertical: '2%',
+    borderWidth: 1,
+    paddingHorizontal: '2%',
+    borderRadius: 10,
+    borderColor: '#f7f3f3ff',
+    alignItems: 'center',
+  },
+  buttonTextStyle: {
+    fontSize: 18,
   },
 });
-

@@ -1,8 +1,8 @@
-import React,{useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput, 
+  TextInput,
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
@@ -30,7 +30,7 @@ const MOCK_EMAILS = [
     read: true,
     starred: true,
   },
-    {
+  {
     id: 3,
     sender: 'prakash@react.dev',
     subject: 'React 20 Released',
@@ -39,7 +39,7 @@ const MOCK_EMAILS = [
     read: true,
     starred: true,
   },
-    {
+  {
     id: 4,
     sender: 'newsletterformUsChannel@react.dev',
     subject: 'React major Released',
@@ -48,7 +48,7 @@ const MOCK_EMAILS = [
     read: true,
     starred: true,
   },
-    {
+  {
     id: 5,
     sender: 'newsletterupdate@react.dev',
     subject: 'Released',
@@ -57,7 +57,7 @@ const MOCK_EMAILS = [
     read: false,
     starred: false,
   },
-    {
+  {
     id: 6,
     sender: 'letterReact@react.dev',
     subject: 'android Released',
@@ -65,7 +65,8 @@ const MOCK_EMAILS = [
     timestamp: '2025-12-17T18:15:00',
     read: true,
     starred: true,
-  },  {
+  },
+  {
     id: 7,
     sender: 'newsupdate@react.dev',
     subject: 'React by Released',
@@ -74,77 +75,100 @@ const MOCK_EMAILS = [
     read: false,
     starred: true,
   },
-
 ];
 const LandingScreen: React.FC = () => {
   const [searchEmail, setSearchEmail] = useState('');
   const [filteredEmails, setFilteredEmails] = useState(MOCK_EMAILS);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
 
-  const onSearchEmail = (searchtext:string) =>{
-    const filtered = MOCK_EMAILS.filter(email =>
-      email.sender.toLowerCase().includes(searchtext.toLowerCase()) ||
-      email.subject.toLowerCase().includes(searchtext.toLowerCase()) ||
-      email.body.toLowerCase().includes(searchtext.toLowerCase())
+  const onSearchEmail = (searchtext: string) => {
+    const filtered = MOCK_EMAILS.filter(
+      email =>
+        email.sender.toLowerCase().includes(searchtext.toLowerCase()) ||
+        email.subject.toLowerCase().includes(searchtext.toLowerCase()) ||
+        email.body.toLowerCase().includes(searchtext.toLowerCase()),
     );
     setFilteredEmails(filtered);
-  }
+  };
 
-  const onPressFilterEmailsList = () =>{
-    setIsFilterModalVisible(true)
-    
-  }
+  const onPressFilterEmailsList = () => {
+    setIsFilterModalVisible(true);
+  };
 
-  const onFilterEmailsList=(filterCriteriaValue:String)=>{
-
-    if(filterCriteriaValue==='unread'){
+  const onFilterEmailsList = (filterCriteriaValue: String) => {
+    if (filterCriteriaValue === 'unread') {
       const filtered = MOCK_EMAILS.filter(email => !email.read);
       setFilteredEmails(filtered);
-    }else if(filterCriteriaValue==='read'){
+    } else if (filterCriteriaValue === 'read') {
       const filtered = MOCK_EMAILS.filter(email => email.read);
       setFilteredEmails(filtered);
-    }else if(filterCriteriaValue==='starred'){
+    } else if (filterCriteriaValue === 'starred') {
       const filtered = MOCK_EMAILS.filter(email => email.starred);
-      setFilteredEmails(filtered);  
-  }else {
+      setFilteredEmails(filtered);
+    } else {
       setFilteredEmails(MOCK_EMAILS);
     }
-}
+  };
+
+  const deleteEmailFromList = (emailId: number) => {
+    const updatedEmails = filteredEmails.filter(email => email.id !== emailId);
+    setFilteredEmails(updatedEmails);
+  };
+
+  const markedStared = (emailId: number) => {
+    const updatedEmails = filteredEmails.map(email => {
+      if (email.id === emailId) {
+        return { ...email, starred: !email.starred };
+      }
+      return email;
+    });
+    setFilteredEmails(updatedEmails);
+  };
 
   return (
     <SafeAreaView style={styles.container}>
-
       <View style={styles.header}>
         <Text style={styles.headerText}>TL Email</Text>
       </View>
       <View style={styles.titleBarContainer}>
         <View style={styles.searchContainer}>
-          <TextInput placeholder="Search Emails" style={styles.searchInput} 
-          onChangeText={(searchtext)=>onSearchEmail(searchtext)}
+          <TextInput
+            placeholder="Search Emails"
+            style={styles.searchInput}
+            onChangeText={searchtext => onSearchEmail(searchtext)}
           />
         </View>
-        <TouchableOpacity style={styles.filterContainer} onPress={()=>onPressFilterEmailsList()}>
+        <TouchableOpacity
+          style={styles.filterContainer}
+          onPress={() => onPressFilterEmailsList()}
+        >
           <MaterialIcons name="filter-list" size={30} color="#000" />
         </TouchableOpacity>
       </View>
       <View style={styles.emailListContainer}>
-        <EmailList emails={filteredEmails} 
-        
-        onSwipreLeftMethod={(gestureState:any) => { console.log('Swiped Left:', gestureState); }} 
-        onSwipeRighMethod={(gestureState:any) => { console.log('Swiped Right:', gestureState); }} />
+        <EmailList
+          emails={filteredEmails}
+          onSwipeLeft={(gestureState: any, emailId: number) => {
+            deleteEmailFromList(emailId);
+          }}
+          onSwipeRight={(gestureState: any, emailId: number) => {
+            markedStared(emailId);
+          }}
+          onPressStar={id => {
+            markedStared(id);
+          }}
+        />
       </View>
       <ApplyEmailFilterModel
         isFilterModalVisible={isFilterModalVisible}
         onclose={() => setIsFilterModalVisible(false)}
         onSelectFilter={(criteria: string) => {
           onFilterEmailsList(criteria);
-        
         }}
       />
     </SafeAreaView>
   );
 };
-
 
 const styles = StyleSheet.create({
   container: {
@@ -178,8 +202,6 @@ const styles = StyleSheet.create({
   },
   headerText: { fontSize: 24, fontWeight: 'bold' },
   emailListContainer: { flex: 1 },
-})
+});
 
 export default LandingScreen;
-
-

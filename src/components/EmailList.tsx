@@ -15,12 +15,13 @@ import { useNavigation } from '@react-navigation/native';
 
 interface EmailListProps {
   emails: Array<any>;
-  onSwipreLeftMethod: (gestureState: any) =>  void;
-  onSwipeRighMethod: (gestureState: any) => void;
+  onSwipeLeft?: (gestureState: any, emailId: number) => void;
+  onSwipeRight?: (gestureState: any, emailId: number) => void;
+  onPressStar?: (emailId: number) => void;
 }
 
-const EmailList: React.FC<EmailListProps> = (props:EmailListProps) => {
-    const navigation = useNavigation();
+const EmailList: React.FC<EmailListProps> = (props: EmailListProps) => {
+  const navigation = useNavigation();
   const [backgroundColorEmailItem, setBackgroundColorEmailItem] =
     React.useState('white');
   const [gestureName, setGestureName] = React.useState('none');
@@ -30,14 +31,14 @@ const EmailList: React.FC<EmailListProps> = (props:EmailListProps) => {
     directionalOffsetThreshold: 80,
   };
 
-  function onSwipeLeft(gestureState: any) {
+  function onSwipeLeft(gestureState: any, id: number) {
     setSwipeText(gestureState);
-    props.onSwipreLeftMethod(gestureState);
+    props.onSwipeLeft && props.onSwipeLeft(gestureState, id);
   }
 
-  function onSwipeRight(gestureState: any) {
+  function onSwipeRight(gestureState: any, id: number) {
     setSwipeText(gestureState);
-    props.onSwipeRighMethod(gestureState);
+    props.onSwipeRight && props.onSwipeRight(gestureState, id);
   }
 
   const onSwipe = (gestureNameValue: any, gestureState: any) => {
@@ -55,6 +56,13 @@ const EmailList: React.FC<EmailListProps> = (props:EmailListProps) => {
     }
   };
 
+  const updateStarredStatus = useCallback(
+    (emailId: number) => {
+      props.onPressStar && props.onPressStar(emailId);
+    },
+    [props.onPressStar],
+  );
+
   const renderItem = useCallback(({ item }: any) => {
     return (
       <View
@@ -67,8 +75,8 @@ const EmailList: React.FC<EmailListProps> = (props:EmailListProps) => {
       >
         <GestureRecognizer
           onSwipe={(direction, state) => onSwipe(direction, state)}
-          onSwipeLeft={state => onSwipeLeft(state)}
-          onSwipeRight={state => onSwipeRight(state)}
+          onSwipeLeft={state => onSwipeLeft(state, item.id)}
+          onSwipeRight={state => onSwipeRight(state, item.id)}
           config={config}
           style={[
             styles.gestureRecognizerConatiner,
@@ -88,11 +96,13 @@ const EmailList: React.FC<EmailListProps> = (props:EmailListProps) => {
           >
             <View style={styles.emailItemHeader}>
               <Text style={styles.sender}>{item.sender}</Text>
-              {item.starred ? (
-                <MaterialIcons name="star" size={30} color={'#fcd12A'} />
-              ) : (
-                <EvilIcons name="star" size={30} />
-              )}
+              <TouchableOpacity onPress={() => updateStarredStatus(item.id)}>
+                {item.starred ? (
+                  <MaterialIcons name="star" size={30} color={'#fcd12A'} />
+                ) : (
+                  <EvilIcons name="star" size={30} />
+                )}
+              </TouchableOpacity>
             </View>
 
             <View
